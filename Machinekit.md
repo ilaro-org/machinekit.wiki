@@ -7,6 +7,9 @@ Repository to work with machinekit in a BeagleBone Black with CRAMPS board. It i
 ## Linear delta
 
 ### Configuration
+INI: https://github.com/ilaro-org/machinekit/blob/master/configs/ARM/BeagleBone/CRAMPS/CRAMPS.lineardelta.ini
+HAL: https://github.com/ilaro-org/machinekit/blob/master/configs/ARM/BeagleBone/CRAMPS/CRAMPS.lineardelta.hal
+
 For the Linear delta configuration we have used the sample configs from:
 https://designmakeshare.wordpress.com/2014/06/30/machinekit-delta-configuration-calibration/
 https://github.com/brandonheller/linuxcnc
