@@ -8,9 +8,9 @@ The first step for getting started with Machinekit in a BegleBone is writing a D
 
 1. Downloading the image: You can download the image from http://beagleboard.org/latest-images using the command `wget`
 
-2. Verifying the image: `sha256sum _imageFile_` 
+2. Verifying the image: `sha256sum imageFile` 
 
-3. Writting the image to the SD Card: `xzcat _imageFile_.img.xz | sudo dd of=/dev/sdX` (where sdX is the path of the SD card) 
+3. Writting the image to the SD Card: `xzcat imageFile.img.xz | sudo dd of=/dev/sdX` (where sdX is the path of the SD card) 
 
 More information can be found here:   
 http://derekmolloy.ie/write-a-new-image-to-the-beaglebone-black/   
