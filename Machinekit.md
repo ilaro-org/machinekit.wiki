@@ -4,13 +4,15 @@ Repository to work with machinekit in a BeagleBone Black with CRAMPS board. It i
 
 ## Setting up Machinekit 
 
-The first step for getting started with Machinekit in a BegleBone is writing a Debian image to the Beaglebone using a SD Card:
+The first step for getting started with Machinekit in a BegleBone is writing a Debian image to the Beaglebone using a MicroSD Card:
 
 1. Downloading the image: You can download the image from http://beagleboard.org/latest-images using the command `wget`
 
 2. Verifying the image: `sha256sum imageFile` 
 
-3. Writting the image to the SD Card: `xzcat imageFile.img.xz | sudo dd of=/dev/sdX` (where sdX is the path of the SD card) 
+3. Writting the image to the MicroSD Card: `xzcat imageFile.img.xz | sudo dd of=/dev/sdX` (where sdX is the path of the SD card) 
+
+4. Flashing the BBB with the MicroSD card
 
 More information can be found here:   
 http://derekmolloy.ie/write-a-new-image-to-the-beaglebone-black/   
