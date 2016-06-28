@@ -1,9 +1,5 @@
-# Machinekit
-
-Repository to work with machinekit in a BeagleBone Black with CRAMPS board. It is a fork from https://github.com/machinekit/machinekit and includes additions to work with a linear delta printer and a delta printer with a rotating nozzle plataform for multiple extruders.
-
-## Setting up Machinekit 
-### Flashing the BBB with the MicroSD card
+# Setting up Machinekit 
+## Flashing the BBB with the MicroSD card
 The first step for getting started with Machinekit in a BegleBone is writing a Debian image to the Beaglebone using a MicroSD Card:
 
 1. Downloading the image: You can download the image from http://beagleboard.org/latest-images using the command `wget`
@@ -25,7 +21,7 @@ More information can be found here:
 http://derekmolloy.ie/write-a-new-image-to-the-beaglebone-black/   
 http://beagleboard.org/getting-started   
 
-### Installing packages
+## Installing packages
 
 1. Configure Apt for i686, amd64 and arm7 (Beaglebone) for wheezy
 `sudo apt-key adv --keyserver keyserver.ubuntu.com --recv 43DDF224
