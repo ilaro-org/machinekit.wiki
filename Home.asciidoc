@@ -1,4 +1,1 @@
-Welcome to the machinekit wiki!
-
-
-https://github.com/machinekit/machinekit/wiki/Machinekit-Build-for-Multiple-RT-Operating-Systems[Build information and some background]
+Repository to work with machinekit in a BeagleBone Black with CRAMPS board. It is a fork from https://github.com/machinekit/machinekit and includes additions to work with a linear delta printer and a delta printer with a rotating nozzle plataform for multiple extruders.
