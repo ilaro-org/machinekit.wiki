@@ -35,17 +35,15 @@ sudo sh -c \
 sudo apt-get update`
 
 2. Install a realtime kernel 
-//(Xenomai realtime kernel (i386, amd64 and Beaglebone))
-sudo apt-get install linux-image-3.8.13-xenomai-r78
+`sudo apt-get install linux-image-3.8.13-xenomai-r78`
 
 3. Install runtime packages
-sudo apt-get install machinekit-xenomai machinekit-dev
+`sudo apt-get install machinekit-xenomai machinekit-dev`
 
 This configuration is done with a Xenomai realtime kernel for i386, amd64 and Beaglebone. For more configuration or for another desired setup: https://github.com/machinekit/machinekit-docs/blob/f6167703fa4d353dedfcb973719ec8908eaa882b/machinekit-documentation/getting-started/installing-packages.asciidoc
 
 
 ## Linear delta
-
 ### Configuration
 For the Linear delta configuration we have used the sample configs from:
 https://designmakeshare.wordpress.com/2014/06/30/machinekit-delta-configuration-calibration/
