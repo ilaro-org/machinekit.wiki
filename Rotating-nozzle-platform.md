@@ -53,7 +53,8 @@ In order to have multiple extruders -two in that case- it is needed to add a The
         setp pid.2.bias    0.5`
 
 3. Multiplex the stepper pins depending of iocontrol.0.tool-number
-   The stepper motor will change when changing the tool. In this case we use T1,T2 due to T0 is the default tool. To do it we use two multiplexors -one for direction pins and one for step pins- which will have the stepper pins as input.   
+   The stepper motor will change when changing the tool. In this case we use T1,T2 due to T0 is the default tool. To do it we use two multiplexors -one for direction pins and one for step pins- which will have the stepper pins as input.    
+
         #Loading components
         loadrt mux_generic config="s2u,s2u"
         loadrt conv_s32_u32
@@ -78,13 +79,13 @@ In order to have multiple extruders -two in that case- it is needed to add a The
 	
         newsig esteppin u32
         net esteppin mux-gen.00.out-u32 hpg.stepgen.03.steppin
-        setp mux-gen.00.in-s32-01          83
-        setp mux-gen.00.in-s32-02          37
+        setp mux-gen.00.in-s32-01          83      #T1
+        setp mux-gen.00.in-s32-02          37      #T2
 			
         newsig edirpin u32
         net edirpin mux-gen.01.out-u32 hpg.stepgen.03.dirpin
-        setp mux-gen.01.in-s32-01          92
-        setp mux-gen.01.in-s32-02          36
+        setp mux-gen.01.in-s32-01          92       #T1
+        setp mux-gen.01.in-s32-02          36       #T2
 
 
 # Revolver Axis
