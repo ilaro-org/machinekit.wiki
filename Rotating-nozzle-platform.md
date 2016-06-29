@@ -56,7 +56,7 @@ In order to have multiple extruders -two in that case- it is needed to add a The
    The stepper motor will change when changing the tool. In this case we use T1,T2 due to T0 is the default tool. To do it we use two multiplexors -one for direction pins and one for step pins- which will have the stepper pins as input.    
 
         #Loading components
-        loadrt mux_generic config="s2u,s2u"
+        loadrt mux_generic config="s3u,s3u"
         loadrt conv_s32_u32
  
         #THREADS
@@ -89,7 +89,29 @@ In order to have multiple extruders -two in that case- it is needed to add a The
 
 
 # Revolver Axis
-Add a new angular axis with homming
-We use limit-x-min for homming
+A new stepper motor is needed to be able to rotate the nozzle platform and change the extruders. A new angular axis (B) is added to control this stepper.
+
+INI file:
+    [AXIS_4]
+    TYPE = ANGULAR
+[...] Other parameters to determine
+    HOME =                  0.000
+    HOME_OFFSET =           0.00
+    HOME_SEQUENCE =         0
+
+    HOME_SEARCH_VEL =       -100.0
+    HOME_LATCH_VEL =        100.0
+
+Homming is needed to locate the different extruders. BEcause CRAMPS only have six limit pins we use the limit-x-min pin -our machine doesn't have min limits-.
+
+HAL file:
+Add a new axis
+    B [4] Axis (Revolver)
+    [...](Like axis 3)
+
+In Limit Switches add:
+    # revolver homming (provisionally limit-x-min)
+    net limit-x-min => axis.4.home-sw-in
+
 
 # Tool table
