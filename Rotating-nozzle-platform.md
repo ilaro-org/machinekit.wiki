@@ -10,10 +10,49 @@ In order to have multiple extruders -two in that case- it is needed to add a The
     Thermistor 2 = Analog input 6   
     Thermistor 3 = Analog input 3 (shared with touchscreen)    
 
-    Probably to be able to use the analog input 6 you need to change in the file src/hal/user_comps/hal_temp_bbb.py line 195 `if ((pin.pin > 5) or (pin.pin < 0)):` by `if ((pin.pin > 6) or (pin.pin < 0)):`
+    Probably, to be able to use the analog input 6, you need to change in the file src/hal/user_comps/hal_temp_bbb.py line 195: `if ((pin.pin > 5) or (pin.pin < 0)):` by `if ((pin.pin > 6) or (pin.pin < 0)):`
 
 
-2. Adding a pid
+2. Adding a pid, an extruder heater, and a limit1 (the same way it is done for extruder 0)
+    `loadrt pid count=3
+    loadrt limit1 count=3
+
+    #THREADS
+    addf pid.2.do-pid-calcs                   servo-thread
+    addf limit1.2                             servo-thread
+
+    # PWM and Temperature Signals
+    newsig e1.temp.set   float
+    newsig e1.temp.meas  float
+
+    # PID for Extruder 1 temperature control
+    net e1.temp.meas    <= Therm.ch-06.value
+	net e1.temp.meas    => pid.2.feedback
+		
+	sets e1.temp.set  0
+	net e1.temp.set     => pid.2.command
+	
+	net e1.heater  <= pid.2.output
+	net e1.heater  => limit1.2.in
+	net e1.heaterl <= limit1.2.out  
+	net e1.heaterl => hpg.pwmgen.00.out.02.value
+	
+	# Limit heater PWM to positive values
+	# PWM mimics hm2 implementation, which generates output for negative values
+	setp limit1.2.min 0
+	
+    # PID Parameters for adjusting temperature control
+	# Extruder 1
+	#setp pid.2.FF0      0
+	#setp pid.2.FF1      0
+	#setp pid.2.FF2      0
+	setp pid.2.Pgain  0.30
+	setp pid.2.Igain  0.00001
+	setp pid.2.Dgain  0.9375
+	setp pid.2.maxerrorI 1.0
+	setp pid.2.bias    0.5`
+
+3. Multiplex the stepper pins depending of iocontrol.0.tool-number
 
 # Revolver Axis
 
