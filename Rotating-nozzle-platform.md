@@ -92,8 +92,10 @@ In order to have multiple extruders -two in that case- it is needed to add a The
 A new stepper motor is needed to be able to rotate the nozzle platform and change the extruders. A new angular axis (B) is added to control this stepper.   
 
 INI file:   
-    [AXIS_4]
+
+    [AXIS_4]   
     TYPE = ANGULAR   
+
 [...] Other parameters to determine   
     HOME =                  0.000
     HOME_OFFSET =           0.00
