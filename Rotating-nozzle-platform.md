@@ -34,8 +34,8 @@ In order to have multiple extruders -two in that case- it is needed to add a The
 	net e1.temp.set     => pid.2.command
 	net e1.heater  <= pid.2.output
 	net e1.heater  => limit1.2.in
-	net e1.heaterl <= limit1.2.out  
-	net e1.heaterl => hpg.pwmgen.00.out.02.value
+	net e1.heaterl <= limit1.2.out
+        net e1.heaterl => hpg.pwmgen.00.out.02.value
 	
 	# Limit heater PWM to positive values
 	# PWM mimics hm2 implementation, which generates output for negative values
