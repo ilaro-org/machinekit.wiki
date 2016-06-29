@@ -15,11 +15,11 @@ In order to have multiple extruders -two in that case- it is needed to add a The
 
 2. Adding a pid, an extruder heater, and a limit1 (the same way it is done for extruder 0)
     `loadrt pid count=3
-    loadrt limit1 count=3
+        loadrt limit1 count=3
 
-    #THREADS
-    addf pid.2.do-pid-calcs                   servo-thread
-    addf limit1.2                             servo-thread
+        #THREADS
+        addf pid.2.do-pid-calcs                   servo-thread
+        addf limit1.2                             servo-thread
 
     # PWM and Temperature Signals
     newsig e1.temp.set   float
