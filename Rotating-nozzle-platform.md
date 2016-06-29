@@ -15,7 +15,7 @@ In order to have multiple extruders -two in that case- it is needed to add a The
 
 2. Adding a pid, an extruder heater, and a limit1 (the same way it is done for extruder 0)   
        
-        `loadrt pid count=3
+        loadrt pid count=3
         loadrt limit1 count=3
 
         #THREADS
@@ -32,7 +32,6 @@ In order to have multiple extruders -two in that case- it is needed to add a The
 		
 	sets e1.temp.set  0
 	net e1.temp.set     => pid.2.command
-	
 	net e1.heater  <= pid.2.output
 	net e1.heater  => limit1.2.in
 	net e1.heaterl <= limit1.2.out  
