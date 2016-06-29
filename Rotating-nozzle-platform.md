@@ -22,8 +22,8 @@ In order to have multiple extruders -two in that case- it is needed to add a The
         addf pid.2.do-pid-calcs                   servo-thread
         addf limit1.2                             servo-thread
 
-         # PWM and Temperature Signals
-         newsig e1.temp.set   float
+        # PWM and Temperature Signals
+        newsig e1.temp.set   float
         newsig e1.temp.meas  float
 
         # PID for Extruder 1 temperature control
@@ -53,7 +53,42 @@ In order to have multiple extruders -two in that case- it is needed to add a The
         setp pid.2.bias    0.5`
 
 3. Multiplex the stepper pins depending of iocontrol.0.tool-number
+   The stepper motor will change when changing the tool. In this case we use T1,T2 due to T0 is the default tool. To do it we use two multiplexors -one for direction pins and one for step pins- which will have the stepper pins as input.   
+        #Loading components
+        loadrt mux_generic config="s2u,s2u"
+        loadrt conv_s32_u32
+ 
+        #THREADS
+        addf mux-gen.00                           servo-thread
+        addf mux-gen.01                           servo-thread
+        addf conv-s32-u32.0 			servo-thread
+       
+        #setp hpg.stepgen.03.step_type       0
+        # P8.30 GPIO2.25
+        # setp hpg.stepgen.03.steppin         83
+        # P8.21 GPIO1.30
+        #setp hpg.stepgen.03.dirpin          92
+			
+        newsig stool s32
+        newsig utool u32
+	
+        net stool iocontrol.0.tool-number => conv-s32-u32.0.in
+        net utool conv-s32-u32.0.out => mux-gen.00.sel-int
+        net utool conv-s32-u32.0.out => mux-gen.01.sel-int
+	
+        newsig esteppin u32
+        net esteppin mux-gen.00.out-u32 hpg.stepgen.03.steppin
+        setp mux-gen.00.in-s32-01          83
+        setp mux-gen.00.in-s32-02          37
+			
+        newsig edirpin u32
+        net edirpin mux-gen.01.out-u32 hpg.stepgen.03.dirpin
+        setp mux-gen.01.in-s32-01          92
+        setp mux-gen.01.in-s32-02          36
+
 
 # Revolver Axis
+Add a new angular axis with homming
+We use limit-x-min for homming
 
 # Tool table
