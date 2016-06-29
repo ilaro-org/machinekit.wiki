@@ -14,6 +14,7 @@ In order to have multiple extruders -two in that case- it is needed to add a The
 
 
 2. Adding a pid, an extruder heater, and a limit1 (the same way it is done for extruder 0)   
+       
         `loadrt pid count=3
         loadrt limit1 count=3
 
@@ -21,12 +22,12 @@ In order to have multiple extruders -two in that case- it is needed to add a The
         addf pid.2.do-pid-calcs                   servo-thread
         addf limit1.2                             servo-thread
 
-    # PWM and Temperature Signals
-    newsig e1.temp.set   float
-    newsig e1.temp.meas  float
+         # PWM and Temperature Signals
+         newsig e1.temp.set   float
+        newsig e1.temp.meas  float
 
-    # PID for Extruder 1 temperature control
-    net e1.temp.meas    <= Therm.ch-06.value
+        # PID for Extruder 1 temperature control
+        net e1.temp.meas    <= Therm.ch-06.value
 	net e1.temp.meas    => pid.2.feedback
 		
 	sets e1.temp.set  0
@@ -41,7 +42,7 @@ In order to have multiple extruders -two in that case- it is needed to add a The
 	# PWM mimics hm2 implementation, which generates output for negative values
 	setp limit1.2.min 0
 	
-    # PID Parameters for adjusting temperature control
+        # PID Parameters for adjusting temperature control
 	# Extruder 1
 	#setp pid.2.FF0      0
 	#setp pid.2.FF1      0
