@@ -13,8 +13,8 @@ In order to have multiple extruders -two in that case- it is needed to add a The
     Probably, to be able to use the analog input 6, you need to change in the file src/hal/user_comps/hal_temp_bbb.py line 195: `if ((pin.pin > 5) or (pin.pin < 0)):` by `if ((pin.pin > 6) or (pin.pin < 0)):`
 
 
-2. Adding a pid, an extruder heater, and a limit1 (the same way it is done for extruder 0)
-    `loadrt pid count=3
+2. Adding a pid, an extruder heater, and a limit1 (the same way it is done for extruder 0)   
+       `loadrt pid count=3
         loadrt limit1 count=3
 
         #THREADS
