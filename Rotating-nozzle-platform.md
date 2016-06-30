@@ -121,8 +121,19 @@ In Limit Switches add:
 
 # Tool table
 
-The amount of rotation of the revolver axis needed for each extruder have to be determined in the tool table -on B axis-.
+The amount of rotation of the revolver axis needed for each extruder have to be determined in the tool table (B axis).
 
-    T1 P1 Z0 B0 D0.125 ;1/8 end mill
-    T2 P2 Z0.25 B0.3 D0.0625 ;1/16 end mill
-    T3 P3 Z0 B0.6 D0.201 ;#7 tap drill
+    T1 P1 Z0 B0 D0.125 
+    T2 P2 Z0.25 B0.3 D0.0625 
+    T3 P3 Z0 B0.6 D0.201 
+
+This table is also useful if it is needed to adjust the extruder position when changing tools (XYZ cartesian coord's) or specify the tool diameter D.
+
+This file 'tool.tbl' is located in the same path than the configuration files (INI and HAL) and you can select it in the INI:
+
+    [EMCIO]
+
+    # tool table file
+    TOOL_TABLE =            tool.tbl
+
+You can also modify it throught some GUIs like AXIS.
