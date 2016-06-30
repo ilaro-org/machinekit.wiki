@@ -120,3 +120,9 @@ In Limit Switches add:
 
 
 # Tool table
+
+The amount of rotation of the revolver axis needed for each extruder have to be determined in the tool table -on B axis-.
+
+    T1 P1 Z0 B0 D0.125 ;1/8 end mill
+    T2 P2 Z0.25 B0.3 D0.0625 ;1/16 end mill
+    T3 P3 Z0 B0.6 D0.201 ;#7 tap drill
