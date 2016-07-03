@@ -2,8 +2,14 @@
 
 ***
 
+#####X Y Z A B
 
-#Rotating nozzle platform
+#####M104
+
+#####M109
+
+#####M106
+
 
 
 
