@@ -41,6 +41,7 @@ Sets the target temperature for the extruder in Celsius. Usage:
 - `Tx`: (optional parameter) select the desired extruder to heat. 
     
 Ocode:    
+    
     o<m104> sub
     #500=2; extruder io start index
     #501=0; not synchronized
@@ -60,10 +61,10 @@ Ocode:
     o102 endif
     o<m104> end sub 
   
-See that it is using M67 and M68, this codes uses the hal pin ´motion.analog-out-nn´ so we need to connect it to an input in hal file:
-
-   sets e0.temp.set  0
-   net e0.temp.set motion.analog-out-02 => pid.0.command
+See that it is using M67 and M68, these codes use the hal pin ´motion.analog-out-nn´ so we need to connect it to an input in hal file:    
+    
+    sets e0.temp.set  0
+    net e0.temp.set motion.analog-out-02 => pid.0.command
 
 
 #####M109
@@ -73,7 +74,8 @@ Sets the target temperature for the extruder in Celsius, then waits for it to ge
 - `Pxxx`: (mandatory parameter) select the desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
 - `Tx`: (optional parameter) select the desired extruder to heat.
    
-Ocode:
+Ocode:    
+    
     o<m109> sub
     #500=2; extruder io start index
     #502=#500
@@ -84,7 +86,11 @@ Ocode:
     M66 P#502 L3 Q1000
     o<m109> end sub
 
-See that it is using M66
+See that it is using M66, this code uses the hal pin ´motion.digital-in-nn´ so we need to connect it to an input in hal file:   
+   
+    net e0.temp.meas => comp.0.in1
+    net e0.temp.set => comp.0.in0
+    net a comp.0.out => motion.digital-in-02
 
 #####M106
 Turn on the cooling fan at xxx speed. Usage: 
