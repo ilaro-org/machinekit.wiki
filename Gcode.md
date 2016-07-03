@@ -2,13 +2,32 @@
 
 ***
 
-#####X Y Z A B
+For slicing, we use KISSlicer. We tried also Slic3r but it gives undesired blobs when printing so we changed.    
+To generate the G-code we have the have some issues into account:
+
+#####AXIS: X Y Z A B
+With machinekit the extruder axis is A instead of E -used in Marlin and RepRap-. With KISSlicer there is an option to set the Gcode flavour to Machinekit, and this change is done automatically.
+
+On rotating nozzle platform configuration we use axis B to rotate de nozzle platform. The easiest way to use it is by specifying the amount of rotation in the tool table instead of adding it to the gcode file. However, in order to make it work properly we need to add some gcode lines when changing tools:
+
+    ******
+
 
 #####M104
+Sets the target temperature for the extruder in Celsius. Usage: 
+´M104 Pxxx Tx´   
+- Pxxx: desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
+- Tx: (optional) select the desired extruder to heat.
 
 #####M109
+Sets the target temperature for the extruder in Celsius, then waits for it to get there before responding. Usage: 
+´M104 Pxxx Tx´   
+
+- Pxxx: desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
+- Tx: (optional) select the desired extruder to heat.
 
 #####M106
+
 
 
 
