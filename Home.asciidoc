@@ -5,4 +5,8 @@ Repository to work with machinekit in a BeagleBone Black with CRAMPS board. It i
 2. https://github.com/ilaro-org/machinekit/wiki/Setting-up-Machinekit[Setting up Machinekit]
 3. https://github.com/ilaro-org/machinekit/wiki/Linear-Delta[Linear Delta]
 4. https://github.com/ilaro-org/machinekit/wiki/Rotating-nozzle-platform[Rotating nozzle platform]
-5. https://github.com/ilaro-org/machinekit/wiki/Gcode[G-code]
+5. https://github.com/ilaro-org/machinekit/wiki/Gcode[G-code]   
+   
+   
+   
+https://github.com/ilaro-org/machinekit/wiki/Setting-up-Machinekit[Setting up Machinekit][Next ►(Setting up Machinekit)]
