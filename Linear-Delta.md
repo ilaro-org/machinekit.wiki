@@ -1,3 +1,7 @@
+[◄ Previous (Setting up Machinekit)](https://github.com/ilaro-org/machinekit/wiki/Setting-up-Machinekit) || [Next (Rotating nozzle platform)►](https://github.com/ilaro-org/machinekit/wiki/Rotating-nozzle-platform)  
+
+***  
+
 # Configuration
 
 For the Linear delta configuration we have used the sample configs from:   https://designmakeshare.wordpress.com/2014/06/30/machinekit-delta-configuration-calibration/    https://github.com/brandonheller/linuxcnc
@@ -12,3 +16,9 @@ In the following URL there is a good explanation about which values you will nee
 http://basdebruijn.com/2014/06/setting-up-your-linear-delta-printer-for-machinekit/2/
 
 # FDM Standard
+
+
+***
+
+[◄ Previous (Setting up Machinekit)](https://github.com/ilaro-org/machinekit/wiki/Setting-up-Machinekit) || [Next (Rotating nozzle platform)►](https://github.com/ilaro-org/machinekit/wiki/Rotating-nozzle-platform)  
+
