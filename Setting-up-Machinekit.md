@@ -1,4 +1,4 @@
-[◄ Previous(Home)](https://github.com/ilaro-org/machinekit/wiki/Home) || [Next (Linear Delta)►](https://github.com/ilaro-org/machinekit/wiki/Linear_Delta)  
+[◄ Previous (Home)](https://github.com/ilaro-org/machinekit/wiki/Home) || [Next (Linear Delta)►](https://github.com/ilaro-org/machinekit/wiki/Linear_Delta)  
 ***
 
 # Flashing the BBB with the MicroSD card
@@ -41,8 +41,7 @@ sudo apt-get update`
 This configuration is done with a Xenomai realtime kernel for i386, amd64 and Beaglebone. For more configuration or for another desired setup: https://github.com/machinekit/machinekit-docs/blob/f6167703fa4d353dedfcb973719ec8908eaa882b/machinekit-documentation/getting-started/installing-packages.asciidoc   
    
 ***  
-[◄ Previous(Home)](https://github.com/ilaro-org/machinekit/wiki/Home) || [Next (Linear Delta)►](https://github.com/ilaro-org/machinekit/wiki/Linear_Delta)  
+[◄ Previous (Home)](https://github.com/ilaro-org/machinekit/wiki/Home) || [Next (Linear Delta)►](https://github.com/ilaro-org/machinekit/wiki/Linear_Delta)  
 
 
 
-https://github.com/ilaro-org/machinekit/wiki/Linear_Delta[Next (Linear Delta)►]
