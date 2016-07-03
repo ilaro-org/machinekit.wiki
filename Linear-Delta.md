@@ -18,31 +18,53 @@ http://basdebruijn.com/2014/06/setting-up-your-linear-delta-printer-for-machinek
 # FDM Standard
 Work on a common Machinekit FMD standard including GCode and naming of HAL components. [Source](https://github.com/strahlex/Machinekit-FDM-Standard)
 
-The codes are implemented using remaps done with O codes, for more information about O codes click [here](http://linuxcnc.org/docs/html/gcode/o-code.html). To use O codes you need to specify it in the INI file 
+The codes are implemented using remaps done with O codes, for more information about O codes click [here](http://linuxcnc.org/docs/html/gcode/o-code.html). O codes are write in files of .ngc format, to use this files you need to specify it in the INI file:   
 
+    [RS274NGC]
 
-   [RS274NGC]
+    # File containing interpreter variables
+    PARAMETER_FILE =        pru-stepper.var
 
-   # File containing interpreter variables
-   PARAMETER_FILE =        pru-stepper.var
+    #Path where ngc files containing Ocodes are
+    SUBROUTINE_PATH = delta
 
-   #Path where ngc files containing Ocodes are
-   SUBROUTINE_PATH = delta
-
-   # Add FDM-Standard Gx and Mx codes
-   REMAP=G22 modalgroup=1 ngc=g22
-   REMAP=G23 modalgroup=1 ngc=g23
-   REMAP=G28 modalgroup=1 argspec=xyza ngc=g28
-   ...
+    # Add FDM-Standard Gx and Mx codes
+    REMAP=G22 modalgroup=1 ngc=g22
+    REMAP=G23 modalgroup=1 ngc=g23
+    REMAP=G28 modalgroup=1 argspec=xyza ngc=g28
+    ...
 
 #####M104
 Sets the target temperature for the extruder in Celsius. Usage: 
 `M104 Pxxx Tx`
 - `Pxxx`: (mandatory parameter) desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
 - `Tx`: (optional parameter) select the desired extruder to heat. 
-
-
+    
+Ocode:
+    o<m104> sub
+    #500=2; extruder io start index
+    #501=0; not synchronized
+    #502=#500
+    o100 if [EXISTS[#<i>]]
+        o110 if [#<i> EQ 1]
+            #501=0
+        o110 endif
+    o100 endif
+    o101 if [EXISTS[#<t>]]
+        #502=[#<t>+#500]
+    o101 endif
+    o102 if [#501 EQ 1]
+        M67 E#502 Q#<P>
+    o102 else
+        M68 E#502 Q#<P>
+    o102 endif
+    o<m104> end sub 
   
+See that it is using M67 and M68, this codes uses the hal pin ´motion.analog-out-nn´ so we need to connect it to an input in hal file:
+
+   sets e0.temp.set  0
+   net e0.temp.set motion.analog-out-02 => pid.0.command
+
 
 #####M109
 Sets the target temperature for the extruder in Celsius, then waits for it to get there before responding. Usage: 
@@ -50,6 +72,19 @@ Sets the target temperature for the extruder in Celsius, then waits for it to ge
 
 - `Pxxx`: (mandatory parameter) select the desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
 - `Tx`: (optional parameter) select the desired extruder to heat.
+   
+Ocode:
+    o<m109> sub
+    #500=2; extruder io start index
+    #502=#500
+    o100 if [EXISTS[#<t>]]
+        #502=[#<t>+#500]
+    o100 endif
+    M68 E#502 Q#<P>
+    M66 P#502 L3 Q1000
+    o<m109> end sub
+
+See that it is using M66
 
 #####M106
 Turn on the cooling fan at xxx speed. Usage: 
