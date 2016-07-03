@@ -61,7 +61,7 @@ Ocode:
     o102 endif
     o<m104> end sub 
   
-See that it is using M67 and M68, these codes use the hal pin ´motion.analog-out-nn´ so we need to connect it to an input in hal file:    
+See that it is using M67 and M68, these codes use the hal pin `motion.analog-out-nn` so we need to connect it to an input in hal file:    
     
     sets e0.temp.set  0
     net e0.temp.set motion.analog-out-02 => pid.0.command
@@ -86,7 +86,7 @@ Ocode:
     M66 P#502 L3 Q1000
     o<m109> end sub
 
-See that it is using M66, this code uses the hal pin ´motion.digital-in-nn´ so we need to connect it to an input in hal file:   
+See that it is using M66, this code uses the hal pin `motion.digital-in-nn` so we need to connect it to an input in hal file:   
    
     net e0.temp.meas => comp.0.in1
     net e0.temp.set => comp.0.in0
