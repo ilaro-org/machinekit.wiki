@@ -16,6 +16,8 @@ In the following URL there is a good explanation about which values you will nee
 http://basdebruijn.com/2014/06/setting-up-your-linear-delta-printer-for-machinekit/2/
 
 # FDM Standard
+Work on a common Machinekit FMD standard including GCode and naming of HAL components
+Source: https://github.com/strahlex/Machinekit-FDM-Standard
 
 
 ***
