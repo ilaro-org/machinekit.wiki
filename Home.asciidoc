@@ -9,4 +9,4 @@ Repository to work with machinekit in a BeagleBone Black with CRAMPS board. It i
    
    
    
-https://github.com/ilaro-org/machinekit/wiki/Setting-up-Machinekit[Setting up Machinekit][Next ►(Setting up Machinekit)]
+https://github.com/ilaro-org/machinekit/wiki/Setting-up-Machinekit[Next ►(Setting up Machinekit)]
