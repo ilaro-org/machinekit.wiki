@@ -18,18 +18,38 @@ http://basdebruijn.com/2014/06/setting-up-your-linear-delta-printer-for-machinek
 # FDM Standard
 Work on a common Machinekit FMD standard including GCode and naming of HAL components. [Source](https://github.com/strahlex/Machinekit-FDM-Standard)
 
+The codes are implemented using remaps done with O codes, for more information about O codes click [here](http://linuxcnc.org/docs/html/gcode/o-code.html). To use O codes you need to specify it in the INI file 
+
+
+   [RS274NGC]
+
+   # File containing interpreter variables
+   PARAMETER_FILE =        pru-stepper.var
+
+   #Path where ngc files containing Ocodes are
+   SUBROUTINE_PATH = delta
+
+   # Add FDM-Standard Gx and Mx codes
+   REMAP=G22 modalgroup=1 ngc=g22
+   REMAP=G23 modalgroup=1 ngc=g23
+   REMAP=G28 modalgroup=1 argspec=xyza ngc=g28
+   ...
+
 #####M104
 Sets the target temperature for the extruder in Celsius. Usage: 
 `M104 Pxxx Tx`
-- `Pxxx`: desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
-- `Tx`: (optional) select the desired extruder to heat.   
+- `Pxxx`: (mandatory parameter) desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
+- `Tx`: (optional parameter) select the desired extruder to heat. 
+
+
+  
 
 #####M109
 Sets the target temperature for the extruder in Celsius, then waits for it to get there before responding. Usage: 
 `M109 Pxxx Tx`   
 
-- `Pxxx`: -mandatory parameter- select the desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
-- `Tx`: -optional parameter- select the desired extruder to heat.
+- `Pxxx`: (mandatory parameter) select the desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
+- `Tx`: (optional parameter) select the desired extruder to heat.
 
 #####M106
 Turn on the cooling fan at xxx speed. Usage: 
@@ -38,7 +58,7 @@ Turn on the cooling fan at xxx speed. Usage:
 Turn off the cooling fan. Usage: 
 `M106 P0`
 
-- `Pxxx` -mandatory parameter- declares the PWM value (0-255).
+- `Pxxx` (mandatory parameter) declares the PWM value (0-255).
 
 Not working yet: M107   
     
