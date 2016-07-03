@@ -36,3 +36,7 @@ sudo apt-get update`
 `sudo apt-get install machinekit-xenomai machinekit-dev`
 
 This configuration is done with a Xenomai realtime kernel for i386, amd64 and Beaglebone. For more configuration or for another desired setup: https://github.com/machinekit/machinekit-docs/blob/f6167703fa4d353dedfcb973719ec8908eaa882b/machinekit-documentation/getting-started/installing-packages.asciidoc
+
+https://github.com/ilaro-org/machinekit/wiki/Home[◄ Previous (Home)]            
+
+https://github.com/ilaro-org/machinekit/wiki/Linear_Delta[Next (Linear Delta)►]
