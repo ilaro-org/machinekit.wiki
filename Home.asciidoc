@@ -1,4 +1,5 @@
-https://github.com/ilaro-org/machinekit/wiki/Setting-up-Machinekit[Next (Setting up Machinekit)►]
+https://github.com/ilaro-org/machinekit/wiki/Setting-up-Machinekit[Next (Setting up Machinekit)►]   
+
 ***
 
 Repository to work with machinekit in a BeagleBone Black with CRAMPS board. It is a fork from https://github.com/machinekit/machinekit and includes additions to work with a linear delta printer and a delta printer with a rotating nozzle plataform for multiple extruders.
