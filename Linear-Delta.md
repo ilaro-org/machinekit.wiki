@@ -16,16 +16,32 @@ In the following URL there is a good explanation about which values you will nee
 http://basdebruijn.com/2014/06/setting-up-your-linear-delta-printer-for-machinekit/2/
 
 # FDM Standard
-Work on a common Machinekit FMD standard including GCode and naming of HAL components
-Source: https://github.com/strahlex/Machinekit-FDM-Standard
+Work on a common Machinekit FMD standard including GCode and naming of HAL components. [Source](https://github.com/strahlex/Machinekit-FDM-Standard)
 
 #####M104
+Sets the target temperature for the extruder in Celsius. Usage: 
+`M104 Pxxx Tx`
+- `Pxxx`: desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
+- `Tx`: (optional) select the desired extruder to heat.   
 
 #####M109
+Sets the target temperature for the extruder in Celsius, then waits for it to get there before responding. Usage: 
+`M109 Pxxx Tx`   
+
+- `Pxxx`: -mandatory parameter- select the desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
+- `Tx`: -optional parameter- select the desired extruder to heat.
 
 #####M106
+Turn on the cooling fan at xxx speed. Usage: 
+`M106 Pxxx`
+
+Turn off the cooling fan. Usage: 
+`M106 P0`
+
+- `Pxxx` -mandatory parameter- declares the PWM value (0-255).
 
 Not working yet: M107   
+    
 Not tested yet: G22, G23, G28, G29, G29.1, G29.2, G30, M140, M141, M190, M191, M200, M207, M221, M226, M280, M300, M400, M420, M700, M701, M702, M710.   
 
 
