@@ -23,10 +23,21 @@ Sets the target temperature for the extruder in Celsius. Usage:
 Sets the target temperature for the extruder in Celsius, then waits for it to get there before responding. Usage: 
 ´M104 Pxxx Tx´   
 
-- Pxxx: desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
-- Tx: (optional) select the desired extruder to heat.
+- Pxxx: -mandatory parameter- select the desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
+- Tx: -optional parameter- select the desired extruder to heat.
 
 #####M106
+Turn on the cooling fan at xxx speed. Usage: 
+´M106 Pxxx´
+
+Turn off the cooling fan. Usage: 
+´M106 P0´
+
+- Pxxx -mandatory parameter- declares the PWM value (0-255).
+
+KISSlicer is using M106 -turn onn- and M107 -turn off- but our Machinekit is not suporting this codes so it is needed to change it manually.
+
+
 
 
 
