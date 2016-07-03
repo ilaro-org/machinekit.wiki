@@ -40,7 +40,7 @@ Sets the target temperature for the extruder in Celsius. Usage:
 - `Pxxx`: (mandatory parameter) desired temperature. On Marlin gcode flavour is Sxxx. In KISSlicer you can change S by P.
 - `Tx`: (optional parameter) select the desired extruder to heat. 
     
-Ocode:
+Ocode:    
     o<m104> sub
     #500=2; extruder io start index
     #501=0; not synchronized
