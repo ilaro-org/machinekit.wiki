@@ -1,3 +1,7 @@
+[◄ Previous (Linear Delta)](https://github.com/ilaro-org/machinekit/wiki/Linear-Delta) || [Next (G-code)►](https://github.com/ilaro-org/machinekit/wiki/Gcode)  
+
+***  
+
 # Multiple Extruders
 In order to have multiple extruders -two in that case- it is needed to add a Thermistor channel, a pid and a limit1
 
@@ -137,3 +141,10 @@ This file 'tool.tbl' is located in the same path than the configuration files (I
     TOOL_TABLE =            tool.tbl
 
 You can also modify it throught some GUIs like AXIS.
+
+
+
+***
+
+
+[◄ Previous (Linear Delta)](https://github.com/ilaro-org/machinekit/wiki/Linear-Delta) || [Next (G-code)►](https://github.com/ilaro-org/machinekit/wiki/Gcode)  
