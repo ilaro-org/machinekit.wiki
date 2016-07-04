@@ -10,7 +10,10 @@ With machinekit the extruder axis is A instead of E -used in Marlin and RepRap-.
 
 On rotating nozzle platform configuration we use axis B to rotate de nozzle platform. The easiest way to use it is by specifying the amount of rotation in the tool table instead of adding it to the gcode file. However, in order to make it work properly we need to add some gcode lines when changing tools:
 
-    ******
+    T1 M6 G43
+    G92 A0
+    G1 B0
+
 
 
 #####M104
