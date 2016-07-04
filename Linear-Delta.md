@@ -2,7 +2,29 @@
 
 ***  
 
+# Start
+
+To start using machinekit you simply have to run `machinekit` on terminal. Then it will apear a GUI with a configurations selection. In this case select: ARM/BeagleBone/CRAMPS/CRAMPS.lineardelta
+
 # Configuration
+
+Machinekit is based on the HAL component architecture, an intuitive and easy to use circuit model that includes over 150 building blocks for digital logic, motion, control loops, signal processing, and hardware drivers. 
+
+Each configuration is composed of two main files: .ini and .hal. 
+
+On INI file you can find diferent configuration parameters such as the type of kinematics, display, number of axis and some values related to each axis:    
+    
+    [DISPLAY]
+    DISPLAY = axis
+
+    [AXIS_0]
+    TYPE =              LINEAR
+    MAX_VELOCITY =       350.0
+    MAX_ACCELERATION =   3000.0
+    ...
+
+On HAL is done all the machine structure: which components it will have ad how they will be connected. For a detailed information about how HAL works see [here](http://www.machinekit.io/docs/hal/intro/#hal-introduction)
+
 
 For the Linear delta configuration we have used the sample configs from:   https://designmakeshare.wordpress.com/2014/06/30/machinekit-delta-configuration-calibration/    https://github.com/brandonheller/linuxcnc
 
