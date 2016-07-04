@@ -12,7 +12,7 @@ On rotating nozzle platform configuration we use axis B to rotate de nozzle plat
 
     T1 M6 G43
     G92 A0
-    G1 B0
+    G1 B0 ; Go to extruding position
 
 
 
