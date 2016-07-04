@@ -43,7 +43,7 @@ Sets the target temperature for the extruder in Celsius. Usage:
 Ocode:    
     
     o<m104> sub
-    #500=2; extruder io start index
+    #500=0; extruder io start index
     #501=0; not synchronized
     #502=#500
     o100 if [EXISTS[#<i>]]
@@ -64,8 +64,9 @@ Ocode:
 See that it is using M67 and M68, these codes use the hal pin `motion.analog-out-nn` so we need to connect it to an input in hal file:    
     
     sets e0.temp.set  0
-    net e0.temp.set motion.analog-out-02 => pid.0.command
+    net e0.temp.set motion.analog-out-00 => pid.0.command
 
+In m104.ngc file we changed the extruder io start index from 2 to 0 in order to be able to use more than two extruders. Now we can use the four analog output pins for extruders.  
 
 #####M109
 Sets the target temperature for the extruder in Celsius, then waits for it to get there before responding. Usage: 
@@ -77,7 +78,7 @@ Sets the target temperature for the extruder in Celsius, then waits for it to ge
 Ocode:    
     
     o<m109> sub
-    #500=2; extruder io start index
+    #500=0; extruder io start index
     #502=#500
     o100 if [EXISTS[#<t>]]
         #502=[#<t>+#500]
@@ -90,7 +91,9 @@ See that it is using M66, this code uses the hal pin `motion.digital-in-nn` so w
    
     net e0.temp.meas => comp.0.in1
     net e0.temp.set => comp.0.in0
-    net a comp.0.out => motion.digital-in-02
+    net a comp.0.out => motion.digital-in-00
+
+We added a new component 'comp', a two input comparator component with hysteresis. It compares the temperature target (e0.temp.set) with the temperature measure (e0.temp.meas), when the measure reaches the target the output is true and the parser stops to wait.
 
 #####M106
 Turn on the cooling fan at xxx speed. Usage: 
